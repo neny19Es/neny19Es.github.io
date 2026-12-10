@@ -1,21 +1,22 @@
-subject: Projects
+subject: Catálogo de Ropa
 listing-order: 3
 icon: "/assets/img/clipboard-list.svg"
 contents:
-  - title: "ChatPPT ([https://chat.opena1.com/](https://chat.openai.com/))"
-    description: 
-      - Chatbot developed based on a large language model
-      - Designed Generative algorithm to generate novel human-like content
-      - "Technology Used: Rust, Typescript, Python, Ruby"
+  - title: "Polo Oversize Algodón Pima - S/ 45.00"
+    description:
+      - Tallas disponibles: S, M, L y XL
+      - Algodón suave ideal para uso diario o combinar con casacas
+      - "Colores: Blanco, Negro, Lila pastel y Menta"
     image: "![](https://i.ibb.co/hX2wYLB/231321.webp)"
-  - title: "AW5-cli ([https://github.com/aw5/aw5-cli](https://github.com/aws/aws-cli))"
-    description: 
-      - Universal Command Line Interface for Amazone Web Services
-      - Developed a scheme to facilitate users’ authentication without having to remember their credentials
-      - "Technology Used: Typescript, Python, Go"
+  - title: "Casaca Bomber Urbana - S/ 95.00"
+    description:
+      - Tallas disponibles: S, M y L
+      - Diseño abrigador con cierre frontal y bolsillos laterales
+      - "Colores: Negro, Verde menta y Rosa pastel"
     image: "![](https://i.ibb.co/Ttb5Qn9/21321312.webp)"
-  - title: "PiTorch ([https://pitorch.org/](https://pytorch.org/))" 
-    description: 
-      - Machine learning library for applications such as computer vision and natural language processing
-      - "Technology Used: Python, Cuda, Objective-C++"
+  - title: "Jean Mom Fit Clásico - S/ 75.00"
+    description:
+      - Tallas disponibles: 26, 28, 30 y 32
+      - Corte cómodo con ajuste en cintura y caída recta
+      - "Colores: Celeste claro, Azul lavado y Negro"
     image: "![](https://i.ibb.co/R9150c4/12421323.webp)"
