@@ -1,148 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
-{% assign meta = "" | split: "" %}
-{% for yml_file in site.data %}
-  {% assign meta = meta | push:yml_file[1] %}
-{% endfor %}
-{% assign meta = meta | sort: 'listing-order' %}
-
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title }}</title>
-  {% seo %}
-
-  <link rel="icon" type="image/png" href="{{ site.icon_img | prepend: site.baseurl }}">
-  <link rel="shortcut icon" type="image/png" href="{{ site.icon_img | prepend: site.baseurl }}">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | prepend: site.baseurl }}">
-  <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ site.title | default: "Estilo Neny" }}</title>
+  <style>
+    :root {
+      --bg: #fdf7fb;
+      --surface: #ffffff;
+      --text: #261a29;
+      --muted: #67586b;
+      --pink: #e8b4d9;
+      --purple: #b892e8;
+      --mint: #b8ebd6;
+      --border: #ecdbe8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(120deg, var(--pink), var(--purple), var(--mint));
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+    header p {
+      font-size: 1rem;
+      color: var(--text);
+      opacity: 0.9;
+    }
+    main {
+      max-width: 1120px;
+      margin: 2rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(38, 26, 41, 0.06);
+    }
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: #f6e9f3;
+    }
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .card-line {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .btn-wsp {
+      margin-top: auto;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #8e5ad8;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+    }
+  </style>
 </head>
-
 <body>
-  <div id="sidebar">
-    <ul class="toc-box"></ul>
-  </div>
-  <div id="about">
-    <div class="profile-zone">
-      <img class="profile-img" src="{{ site.profile_img | prepend: site.baseurl }}" alt="My Photo">
-      <ul class="personal-info">
-        {% if site.phone_number %}
-        <li><a aria-label="My Phone">
-          <img src="{{ '/assets/img/phone.svg' | prepend: site.baseurl }}" alt="My Phone Number">
-          <div><span>{{ site.phone_number }}</span></div>
-        </a></li>
+  <header>
+    <h1>{{ site.title | default: "Estilo Neny" }}</h1>
+    <p>{{ site.description | default: "Moda urbana, polos, casacas y accesorios" }}</p>
+  </header>
+  <main>
+    <div class="grid">
+      {% assign prendas = site.data.Projects.contents %}
+      {% for prenda in prendas %}
+      <article class="card">
+        {% if prenda.image %}
+          {% assign img_limpia = prenda.image | replace: "![](", "" | replace: ")", "" %}
+          <img src="{{ img_limpia }}" alt="{{ prenda.title }}" />
         {% endif %}
-        {% if site.address %}
-        <li><a aria-label="My Address" href="https://www.google.com/maps/search/{{ site.address }}">
-          <img src="{{ '/assets/img/location-dot.svg' | prepend: site.baseurl }}" alt="My Address">
-          <div><span>{{ site.address }}</span></div>
-        </a></li>
-        {% endif %}
-        {% if site.email %}
-          <li><a aria-label="My Email" href="mailto:{{ site.email }}">
-            <img src="{{ '/assets/img/envelope.svg' | prepend: site.baseurl }}" alt="My Email">
-            <div><span>{{ site.email }}</span></div>
-          </a></li>
-        {% endif %}
-        {% if site.linkedin_username %}
-          <li><a aria-label="My LinkedIn" href="https://www.linkedin.com/in/{{ site.linkedin_username }}">
-            <img src="{{ '/assets/img/linkedin.svg' | prepend: site.baseurl }}" alt="My LinkedIn">
-            <div><span>@{{ site.linkedin_username }}</span></div>
-          </a></li>
-        {% endif %}
-        {% if site.github_username %}
-          <li><a aria-label="My Github" href="https://github.com/{{ site.github_username }}">
-            <img src="{{ '/assets/img/github.svg' | prepend: site.baseurl }}" alt="My Github">
-            <div><span>@{{ site.github_username }}</span></div>
-          </a></li>
-        {% endif %}
-        {% if site.twitter_username %}
-          <li><a aria-label="My Twitter" href="https://twitter.com/{{ site.twitter_username }}">
-            <img src="{{ '/assets/img/twitter.svg' | prepend: site.baseurl }}" alt="My Twitter">
-            <div><span>@{{ site.twitter_username }}</span></div>
-          </a></li>
-        {% endif %}
-        {% if site.instagram_username %}
-          <li><a aria-label="My Instagram" href="https://www.instagram.com/{{ site.instagram_username }}">
-            <img src="{{ '/assets/img/instagram.svg' | prepend: site.baseurl }}" alt="My Instagram">
-            <div><span>@{{ site.instagram_username }}</span></div>
-          </a></li>
-        {% endif %}
-        {% if site.facebook_username %}
-          <li><a aria-label="My Facebook" href="https://www.facebook.com/{{ site.facebook_username }}">
-            <img src="{{ '/assets/img/facebook.svg' | prepend: site.baseurl }}" alt="My Facebook">
-            <div><span>@{{ site.facebook_username }}</span></div>
-          </a></li>
-        {% endif %}
-        {% if site.youtube_username %}
-          <li><a aria-label="My Youtube" href="https://www.youtube.com/{{ site.youtube_username }}">
-            <img src="{{ '/assets/img/youtube.svg' | prepend: site.baseurl }}" alt="My Youtube">
-            <div><span>@{{ site.youtube_username }}</span></div>
-          </a></li>
-        {% endif %}
-        {% if site.blog_url %}
-          <li><a aria-label="My Blog" href="{{ site.blog_url }}">
-            <img src="{{ '/assets/img/house.svg' | prepend: site.baseurl }}" alt="My Blog">
-            <div><span>{{ site.blog_url }}</span></div>
-          </a></li>
-        {% endif %}
-      </ul>
-    </div>
-    <div class="name-zone">
-      <h1>{{ site.name }}</h1>
-      <h2>{{ site.job }}</h2>
-    </div>
-  </div>
-  <div id="contents">
-    <ul>
-      {% for subject in meta %}
-        <li class="subject" id="{{ subject.subject }}">
-          <h2 class="subject-name">
-            <div>
-              <img class="subject-icon" src="{{ subject.icon | prepend: site.baseurl }}" alt="{{ subject.subject | prepend: site.baseurl }}">
-            </div>
-            {{ subject.subject }}
-          </h2>
-          <ul>
-              {% for member in subject.contents %}
-              <li class="item">
-                  <div class="content-header">
-                    {{ member.title | markdownify }}
-                    {% if member.date %}
-                      <span class="content-date">
-                        <img src="{{ '/assets/img/calendar.webp' | prepend: site.baseurl}}" alt="date">
-                        {{ member.date }}
-                      </span>
-                    {% endif %}
-                  </div>
-                  {% for item in member %}
-                    {% if item[0] != "title" and item[0] != "date" %}
-                      {% if item[1].first %}
-                        <ul>
-                          {% for subitem in item[1] %}
-                          <li class="subitem">
-                            {{ subitem | markdownify }}
-                          </li>
-                          {% endfor %}
-                        </ul>
-                      {% else %}
-                        {{ item[1] | markdownify }}
-                      {% endif %}
-                    {% endif %}
-                  {% endfor %}
-              </li>
-              {% endfor %}
-          </ul>
-        </li>
+        <div class="card-body">
+          <h2 class="card-title">{{ prenda.title }}</h2>
+          {% for linea in prenda.description %}
+            {% if linea.["Tallas disponibles"] %}
+              <p class="card-line"><strong>Tallas:</strong> {{ linea["Tallas disponibles"] }}</p>
+            {% else %}
+              <p class="card-line">{{ linea }}</p>
+            {% endif %}
+          {% endfor %}
+          <a class="btn-wsp" target="_blank" rel="noopener"
+             href="https://wa.me/51999999999?text={{ 'Hola Estilo Neny, quiero pedir: ' | append: prenda.title | url_encode }}">
+            Pedir por WhatsApp
+          </a>
+        </div>
+      </article>
       {% endfor %}
-      </ul>
-  </div>
-  <div id="footer">
-    <span>
-      Copyright © 2024 | <a href="https://github.com/byanko55">Yankos</a>
-    </span>
-  </div>
+    </div>
+  </main>
 </body>
-<script src="{{ '/assets/js/main.js' | prepend: site.baseurl }}"></script>
 </html>
