@@ -1,22 +1,106 @@
 subject: Catálogo de Ropa
 listing-order: 1
-icon: "/assets/img/clipboard-list.svg"
+icon: "/assets/img/shopping-bag.svg"
 contents:
-  - title: "Polo Oversize Algodón Pima - S/ 45.00"
+  - title: Polo Oversize Algodón Pima
+    category: Polos
+    badge: Nuevo
+    price: "S/ 45.00"
+    sizes:
+      - S
+      - M
+      - L
+      - XL
+    colors: Blanco, Negro, Lila pastel y Menta
     description:
-      - Tallas disponibles: S, M, L y XL
-      - Algodón suave ideal para uso diario o combinar con casacas
-      - "Colores: Blanco, Negro, Lila pastel y Menta"
-    image: "![](https://i.ibb.co/hX2wYLB/231321.webp)"
-  - title: "Casaca Bomber Urbana - S/ 95.00"
+      - Algodón suave ideal para uso diario o combinar con casacas.
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
+
+  - title: Polo Crop Rib Pastel
+    category: Polos
+    badge: Top
+    price: "S/ 38.00"
+    sizes:
+      - S
+      - M
+      - L
+    colors: Rosa pastel, Lavanda y Blanco
     description:
-      - Tallas disponibles: S, M y L
-      - Diseño abrigador con cierre frontal y bolsillos laterales
-      - "Colores: Negro, Verde menta y Rosa pastel"
-    image: "![](https://i.ibb.co/Ttb5Qn9/21321312.webp)"
-  - title: "Jean Mom Fit Clásico - S/ 75.00"
+      - Tela acanalada flexible con calce entallado y cómodo.
+    image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80"
+
+  - title: Casaca Bomber Urbana
+    category: Casacas
+    badge: Nuevo
+    price: "S/ 95.00"
+    sizes:
+      - S
+      - M
+      - L
+    colors: Negro, Verde menta y Rosa pastel
     description:
-      - Tallas disponibles: 26, 28, 30 y 32
-      - Corte cómodo con ajuste en cintura y caída recta
-      - "Colores: Celeste claro, Azul lavado y Negro"
-    image: "![](https://i.ibb.co/R9150c4/12421323.webp)"
+      - Diseño abrigador con cierre frontal y bolsillos laterales.
+    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80"
+
+  - title: Casaca Denim Lavado Suave
+    category: Casacas
+    badge: ""
+    price: "S/ 89.00"
+    sizes:
+      - S
+      - M
+      - L
+    colors: Celeste lavado y Azul clásico
+    description:
+      - Corte relajado fácil de combinar con polos básicos o vestidos.
+    image: "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=800&q=80"
+
+  - title: Jean Mom Fit Clásico
+    category: Jeans
+    badge: Top
+    price: "S/ 75.00"
+    sizes:
+      - "26"
+      - "28"
+      - "30"
+      - "32"
+    colors: Celeste claro, Azul lavado y Negro
+    description:
+      - Corte cómodo con ajuste en cintura y caída recta.
+    image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80"
+
+  - title: Pantalón Wide Leg Fluido
+    category: Jeans
+    badge: Nuevo
+    price: "S/ 79.00"
+    sizes:
+      - "26"
+      - "28"
+      - "30"
+      - "32"
+    colors: Crema, Negro y Menta suave
+    description:
+      - Pierna ancha con movimiento ligero para looks casuales o arreglados.
+    image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80"
+
+  - title: Tote Bag Estampado Neny
+    category: Accesorios
+    badge: Nuevo
+    price: "S/ 28.00"
+    sizes:
+      - Única
+    colors: Lila pastel, Rosa pastel y Crudo
+    description:
+      - Bolso resistente de lona ligera con asas cómodas para el día a día.
+    image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80"
+
+  - title: Gorra Cap Minimalista
+    category: Accesorios
+    badge: ""
+    price: "S/ 32.00"
+    sizes:
+      - Única
+    colors: Verde menta, Negro y Lila suave
+    description:
+      - Visera curva con regulación trasera para ajuste cómodo.
+    image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80"
